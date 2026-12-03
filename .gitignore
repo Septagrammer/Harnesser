@@ -1,0 +1,10 @@
+.DS_Store
+build/
+*.xcuserstate
+xcuserdata/
+Resources/codex
+.env*
+auth.json
+Runtime/*.a
+project-native.yml
+Runtime/**/*.a

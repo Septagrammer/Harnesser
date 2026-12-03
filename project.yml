@@ -1,0 +1,55 @@
+name: Harnesser
+options:
+  developmentLanguage: en
+  bundleIdPrefix: com.septagrammer.harnesser
+  deploymentTarget:
+    iOS: '18.0'
+packages:
+  WhisperKit:
+    url: https://github.com/argmaxinc/WhisperKit.git
+    exactVersion: 1.1.1
+  MLXLM:
+    url: https://github.com/ml-explore/mlx-swift-lm
+    exactVersion: 2.31.3
+targets:
+  Harnesser:
+    type: application
+    platform: iOS
+    dependencies:
+      - package: WhisperKit
+        product: WhisperKit
+      - package: MLXLM
+        product: MLXLLM
+      - package: MLXLM
+        product: MLXVLM
+      - package: MLXLM
+        product: MLXLMCommon
+    sources:
+      - path: Sources
+      - path: Resources
+        buildPhase: resources
+    settings:
+      base:
+        DEVELOPMENT_TEAM: ""
+        PRODUCT_BUNDLE_IDENTIFIER: com.septagrammer.harnesser
+        CODE_SIGN_ENTITLEMENTS: Config/Harnesser.entitlements
+        INFOPLIST_FILE: Config/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        INFOPLIST_KEY_CFBundleDisplayName: Harnesser
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        SWIFT_OBJC_BRIDGING_HEADER: Sources/Probe.h
+        SWIFT_VERSION: '6.0'
+    scheme:
+      testTargets: [HarnesserTests]
+  HarnesserTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+        excludes: [LocalAgentMac]
+    dependencies:
+      - target: Harnesser
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
